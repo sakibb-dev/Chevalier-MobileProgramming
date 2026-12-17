@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
@@ -21,7 +22,8 @@ class MainActivity : ComponentActivity() {
             Cheva1Theme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     Greeting(
-                        name = "Android",
+                        name = "Muhammad Tsaqib Hidayat",
+                        nim = "607062630018",
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
@@ -31,17 +33,17 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
+fun Greeting(name: String, nim: String, modifier: Modifier = Modifier) {
+    Column(modifier = modifier) {
+        Text(text = "Nama: $name")
+        Text(text = "NIM: $nim")
+    }
 }
 
 @Preview(showBackground = true)
 @Composable
 fun GreetingPreview() {
     Cheva1Theme {
-        Greeting("Android")
+        Greeting("Muhammad Tsaqib Hidayat", "607062630018")
     }
 }
