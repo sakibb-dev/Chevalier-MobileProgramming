@@ -4,14 +4,30 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.cheva_2.ui.theme.Cheva_2Theme
 
 class MainActivity : ComponentActivity() {
@@ -20,9 +36,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             Cheva_2Theme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-
-                }
+                IdentityPage()
             }
         }
     }
@@ -30,17 +44,80 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun IdentityPage() {
-    Column {
+    Column(
+        modifier = Modifier
+            .fillMaxSize().background(Color.Black)
+            .padding(start = 20.dp, end = 20.dp, top = 48.dp, bottom = 24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
         Text(
-            text = "Hello $name!",
-            modifier = modifier
+            "Muhammad Tsaqib Hidayat",
+            fontSize = 26.sp,
+            fontWeight = FontWeight.Bold,
+            color = Color.White
         )
+        Text(
+            "Mobile Programming",
+            fontSize = 16.sp,
+            fontWeight = FontWeight.Medium,
+            color = Color.White
+        )
+
+        Spacer(modifier = Modifier.height(24.dp))
+
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(16.dp))
+                .background(Color(0xFF1C1C1E))
+                .padding(16.dp)
+        ) {
+            Text(
+                "NIM",
+                fontSize = 13.sp,
+                color = Color.Gray)
+            Text(
+                "607062630018",
+                fontSize = 17.sp,
+                color = Color.White
+            )
+
+            HorizontalDivider(
+                modifier = Modifier.padding(vertical = 10.dp),
+                color = Color(0xFF38383A)
+            )
+
+            Text(
+                "Jurusan",
+                fontSize = 13.sp,
+                color = Color.Gray
+            )
+            Text(
+                "D3 Rekayasa Perangkat Lunak Aplikasi",
+                fontSize = 17.sp,
+                color = Color.White
+            )
+
+            HorizontalDivider(
+                modifier = Modifier.padding(vertical = 10.dp),
+                color = Color(0xFF38383A)
+            )
+        }
+
+        Spacer(modifier = Modifier.height(24.dp))
+
     }
 
+//    Button(onClick = { }) {
+//        Text("Click me!")
+//    }
 }
+
+
+
 
 @Preview(showBackground = true)
 @Composable
 fun IndentityPreview() {
-
+    IdentityPage()
 }
