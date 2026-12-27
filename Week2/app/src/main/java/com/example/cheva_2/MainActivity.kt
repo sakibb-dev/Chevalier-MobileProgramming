@@ -13,16 +13,17 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
@@ -44,6 +45,7 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun IdentityPage() {
+    val uriHandler = LocalUriHandler.current
     Column(
         modifier = Modifier
             .fillMaxSize().background(Color.Black)
@@ -57,8 +59,8 @@ fun IdentityPage() {
             contentScale = ContentScale.Crop,
             alignment = Alignment.TopCenter,
             modifier = Modifier
-            .size(180.dp)
-            .clip(CircleShape)
+                .size(180.dp)
+                .clip(CircleShape)
 
 
         )
@@ -95,7 +97,8 @@ fun IdentityPage() {
             )
 
             HorizontalDivider(
-                modifier = Modifier.padding(vertical = 10.dp),
+                modifier = Modifier
+                    .padding(vertical = 10.dp),
                 color = Color(0xFF38383A)
             )
 
@@ -111,15 +114,24 @@ fun IdentityPage() {
             )
 
             HorizontalDivider(
-                modifier = Modifier.padding(vertical = 10.dp),
+                modifier = Modifier
+                    .padding(vertical = 10.dp),
                 color = Color(0xFF38383A)
             )
         }
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        Button(onClick = { }) {
-            Text("Click me!")
+        Button(
+            onClick = {uriHandler.openUri("https://youtu.be/dQw4w9WgXcQ?si=G37fc4dIvetPLLvp")},
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(50.dp),
+            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF5E5CE6))
+        ) {
+            Icon(Icons.Default.Favorite, contentDescription = null, tint = Color.White)
+            Spacer(modifier = Modifier.width(8.dp))
+            Text("Click me!", fontSize = 20.sp, color = Color.White)
         }
     }
 }
