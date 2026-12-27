@@ -50,6 +50,18 @@ fun IdentityPage() {
             .padding(start = 20.dp, end = 20.dp, top = 48.dp, bottom = 24.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        Image(
+            painter = painterResource(
+                id = R.drawable.foto_profil),
+            contentDescription = "Foto Profile",
+            contentScale = ContentScale.Crop,
+            alignment = Alignment.TopCenter,
+            modifier = Modifier
+            .size(180.dp)
+            .clip(CircleShape)
+
+
+        )
         Text(
             "Muhammad Tsaqib Hidayat",
             fontSize = 26.sp,
@@ -106,11 +118,10 @@ fun IdentityPage() {
 
         Spacer(modifier = Modifier.height(24.dp))
 
+        Button(onClick = { }) {
+            Text("Click me!")
+        }
     }
-
-//    Button(onClick = { }) {
-//        Text("Click me!")
-//    }
 }
 
 
