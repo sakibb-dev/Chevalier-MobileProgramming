@@ -122,6 +122,25 @@ fun IdentityPage() {
 
         Spacer(modifier = Modifier.height(24.dp))
 
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(16.dp))
+                .background(Color(0xFF1C1C1E))
+                .padding(16.dp)
+        ) {
+            Text(
+                "Bio",
+                fontSize = 13.sp,
+                color = Color.Gray)
+            Text(
+                "Mahasiswa RPLA yang lagi belajar Kotlin dan Jetpack Compose.",
+                fontSize = 15.sp,
+                color = Color.White
+            )
+        }
+        Spacer(modifier = Modifier.height(24.dp))
+
         Button(
             onClick = {uriHandler.openUri("https://youtu.be/dQw4w9WgXcQ?si=G37fc4dIvetPLLvp")},
             modifier = Modifier
@@ -135,9 +154,6 @@ fun IdentityPage() {
         }
     }
 }
-
-
-
 
 @Preview(showBackground = true)
 @Composable
